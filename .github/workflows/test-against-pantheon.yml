@@ -108,11 +108,16 @@ jobs:
         uses: actions/checkout@v4
 
       # Install node after checking out repo to get access to package.json.
+      - name: Detect the GridOps host package cache
+        shell: bash
+        run: |
+          echo "GRIDOPS_HOST_CACHE=${GRIDOPS_HOST_CACHE:-off}" | tee -a "$GITHUB_ENV"
+          echo "npm_config_cache=${npm_config_cache:-(npm default)}"
       - name: 'Set up Node.'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: ${{ env.GRIDOPS_HOST_CACHE != 'on' && 'npm' || '' }}
 
       - name: 'Install NPM dependencies'
         run: npm i
@@ -207,11 +212,16 @@ jobs:
         uses: actions/checkout@v4
 
       # Install node after checking out repo to get access to package.json.
+      - name: Detect the GridOps host package cache
+        shell: bash
+        run: |
+          echo "GRIDOPS_HOST_CACHE=${GRIDOPS_HOST_CACHE:-off}" | tee -a "$GITHUB_ENV"
+          echo "npm_config_cache=${npm_config_cache:-(npm default)}"
       - name: 'Set up Node.'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: ${{ env.GRIDOPS_HOST_CACHE != 'on' && 'npm' || '' }}
 
       - name: 'Install NPM dependencies'
         run: npm i
